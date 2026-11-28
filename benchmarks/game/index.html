@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Run</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080d19;color:#f1f5ff}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 2rem,1040px);margin:clamp(1rem,4vw,3rem) auto}
+header,.bar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(2rem,6vw,3.75rem);letter-spacing:-.065em;line-height:1}
+p{margin:.6rem 0;color:#aebbd2}.stats{display:flex;gap:1.25rem;margin:0}.stats div{min-width:3.6rem}
+dt{font-size:.69rem;text-transform:uppercase;letter-spacing:.12em;color:#aebbd2}
+dd{margin:.1rem 0 0;font:700 1.25rem ui-monospace,monospace;color:#a0fff0;font-variant-numeric:tabular-nums}
+.stage{position:relative;margin-top:1rem;border:1px solid #253957;border-radius:1rem;overflow:hidden;background:#0b1426;isolation:isolate}
+canvas{display:block;width:100%;height:clamp(265px,55vw,500px)}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;background:#080e1b9e}
+.overlay[hidden]{display:none}.panel{text-align:center;padding:clamp(.8rem,3vw,2rem);border:1px solid #445473;border-radius:.9rem;background:#111c30f2;max-width:24rem}
+h2{margin:0;font-size:clamp(1.4rem,4vw,2.3rem);letter-spacing:-.04em}.panel p{margin:.5rem 0 1rem}
+button{border:1px solid #41617b;border-radius:.55rem;background:#14243b;color:#ecf5ff;font:inherit;font-weight:700;padding:.6rem .85rem;cursor:pointer}
+button:hover,button:focus-visible,button.active{border-color:#a0fff0;outline:2px solid transparent;background:#23465a}.primary{background:#a0fff0;color:#082231;border-color:#a0fff0}.primary:hover,.primary:focus-visible{background:#e3fffa;color:#082231}
+.bar{margin-top:.7rem}.bar p{font-size:.85rem}.legend{display:flex;flex-wrap:wrap;gap:.2rem .7rem}.legend span::before{content:'●';color:var(--swatch);margin-right:.3rem}
+.pad{display:none;grid-template-columns:repeat(3,2.8rem);gap:.2rem;justify-content:center;margin:.45rem auto;touch-action:none;user-select:none}
+.pad button{padding:.4rem;min-height:2.4rem}.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}
+@media(pointer:coarse),(max-width:650px){.pad{display:grid}}
+@media(max-width:420px){main{width:calc(100% - 1rem)}.stats{gap:.55rem}.bar p{margin:.3rem 0}}
+</style>
+<script src="./game.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Signal Run</h1>
+    <dl class="stats">
+      <div><dt>Signals</dt><dd id="score">0 / 8</dd></div>
+      <div><dt>Time</dt><dd id="time">0.0s</dd></div>
+    </dl>
+  </header>
+  <div class="stage">
+    <canvas id="arena" aria-label="3D arena with a cyan runner, gold signals, purple blocks, and red drones">3D arena</canvas>
+    <div class="overlay" id="overlay">
+      <section class="panel" aria-labelledby="panel-title">
+        <h2 id="panel-title">Collect every signal</h2>
+        <p id="panel-copy">Sweep the arena for gold signals. Red drones end the run on contact.</p>
+        <button type="button" id="start" class="primary">Start run</button>
+      </section>
+    </div>
+  </div>
+  <div class="bar">
+    <p class="legend"><span style="--swatch:#69f6e7">Runner</span><span style="--swatch:#ffd478">Signal</span><span style="--swatch:#a993f5">Block</span><span style="--swatch:#ff657f">Drone</span></p>
+    <button type="button" id="restart">Restart</button>
+  </div>
+  <div class="pad" aria-label="Movement controls">
+    <button type="button" data-direction="up" aria-label="Move up">▲</button>
+    <button type="button" data-direction="left" aria-label="Move left">◀</button>
+    <button type="button" data-direction="down" aria-label="Move down">▼</button>
+    <button type="button" data-direction="right" aria-label="Move right">▶</button>
+  </div>
+  <p>WASD or arrow keys to move · R to restart</p>
+</main>
+</body>
+</html>
