@@ -1,0 +1,4 @@
+# Merge keys into an existing [agents] table instead of duplicating it; not an agent profile.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
