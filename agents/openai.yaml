@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lean Codex Engine"
+  short_description: "Minimal patches, bounded context, verified results"
+  default_prompt: "Use $lean-codex-engine to fix this issue with a minimal verified diff."
